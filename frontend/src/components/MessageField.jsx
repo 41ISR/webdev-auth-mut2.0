@@ -1,13 +1,27 @@
 import Button from './Button'
 import TextArea from './TextArea'
+import { api } from "../api/api";
 
 const MessageField = () => {
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        const message = { 
+            content: e.target.content.value 
+        }
+
+        try {
+            await api.createMessage(message)
+        } catch (error) {
+            console.log(error)
+        }
+    }
     return (
         <div className="create-message-section">
             <div className="container">
                 <div className="create-message-card">
                     <h2 className="create-message-title">Создать сообщение</h2>
                     <form
+                        onSubmit={handleSubmit}
                         className="create-message-form">
                         <TextArea
                             name="content"
